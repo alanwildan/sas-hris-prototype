@@ -11,23 +11,29 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). Production build: `npm run build`.
 
-## Current milestone: Dashboard
+## Milestones
 
+### Dashboard
 - Indonesian-language dashboard with headcount against ideal staffing, attendance, pending leave, certificates, and HR cost visualizations.
-- Five role simulations in the top-right selector; visible navigation and dashboard content adapt by role.
+- Five role simulations in the selector; visible dashboard navigation and summary adapt by role.
 - Light/dark mode and role selection persist in browser `localStorage`.
 - Leave approval actions update local prototype state; report button opens the browser print view.
-- Mock data lives in `src/data/mock.ts`; no backend, API, or authentication is used.
 
-## Test this milestone
+### Data Karyawan
+- Direktori contoh karyawan kapal dan darat, pencarian, filter divisi/status/lokasi, dan pengurutan.
+- Form tambah/edit dengan validasi spesifik, hapus dengan konfirmasi, ekspor CSV, dan profil karyawan.
+- Profil mencakup data kontak, riwayat jabatan contoh, dan placeholder dokumen.
+- Preferensi peran dibaca bersama dari `localStorage`; HR Admin memiliki aksi ubah, Supervisor melihat tim simulasi, Karyawan melihat profil sendiri.
+- Loading, error, dan empty state tersedia. Perubahan data tersimpan di `localStorage`.
 
-1. Start the development server and open the dashboard.
-2. Switch roles (HR Admin, Direksi, Keuangan, Supervisor, Karyawan) and check the role label and available menu items.
-3. Toggle dark mode, refresh, and confirm the preference remains.
-4. Approve or reject the sample leave requests; the count should decrease, then show the empty state.
-5. Change the reporting period and use “Unduh laporan” to preview the print dialog.
-6. Resize to a narrow viewport and check the collapsible sidebar and bottom navigation.
+## Test milestone Data Karyawan
+1. Jalankan `npm install` lalu `npm run dev`, dan buka `http://localhost:3000/employees`.
+2. Cari nama/nomor/email, pilih filter divisi/status/lokasi, lalu uji reset filter dan pengurutan.
+3. Sebagai HR Admin, tambah data. Coba simpan tanpa nama, email tidak valid, dan nomor karyawan duplikat untuk melihat validasi.
+4. Buka profil; edit data, hapus data dengan konfirmasi, lalu refresh untuk memastikan penyimpanan lokal.
+5. Klik Ekspor CSV dan periksa file yang diunduh. Ubah role ke Supervisor atau Karyawan dan pastikan cakupan data/aksi berubah.
+6. Uji tampilan layar ponsel dan keyboard focus. Tabel dapat digulir horizontal; formulir profil tampil sebagai sheet.
 
 ## Scaling notes
 
-Mock data and local state are intentionally isolated. Replace these with API-backed repositories and server-side authorization when integrating a real system. `localStorage` is only for prototype preferences; it is not suitable for sensitive employee records. No real employee personal information is included.
+Mock data sengaja diisolasi. Ganti penyimpanan lokal dengan API/repository dan otorisasi server saat integrasi sistem nyata. `localStorage` hanya untuk prototipe dan preferensi; jangan gunakan untuk menyimpan data pribadi karyawan produksi. Simulasi role di sisi klien bukan kontrol akses keamanan. Tidak ada backend atau data karyawan aktual.
